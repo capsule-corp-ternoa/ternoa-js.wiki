@@ -10,3 +10,14 @@ Ternoa-js is an open-source project. Feel free to interact and move forward with
 If you have questions about anything related to Ternoa-js, we will be please to help you. Open a discussion on our [GitHub Discussions](https://github.com/capsule-corp-ternoa/ternoa-js/discussions). And if you find an issue, lets us know about it here in our [GitHub Issues](https://github.com/capsule-corp-ternoa/ternoa-js/issues) section. 
 
 # API ARCHITECTURE
+
+Ternoa SDK handle all the features proposed by the Ternoa chain. It allows you to run every transaction from the chain pallets, make queryor ask for some constants storage. We also provides a bunch of helpers and utils function to helps you enjoying the full experience. 
+
+##The main handlers are the ones below : 
+
+* [blockchain](https://github.com/capsule-corp-ternoa/ternoa-js/tree/main/src/blockchain) : the CORE blockchain function. The API brain to randomely :init the API, execute transactions, query datas, batch transactions (...)
+* [account ](https://github.com/capsule-corp-ternoa/ternoa-js/blob/main/src/account/): the functions that allows you to generate a new seed and a keyring
+* [balance](https://github.com/capsule-corp-ternoa/ternoa-js/tree/main/src/balance) : the Balance pallet with its extrinsics, query and storage.
+* [nft](https://github.com/capsule-corp-ternoa/ternoa-js/tree/main/src/nft): the NFT pallet with its extrinsics, query and storage.
+* [marketplace](https://github.com/capsule-corp-ternoa/ternoa-js/tree/main/src/nft): the Marketplace pallet with its extrinsics, query and storage.
+* [events](https://github.com/capsule-corp-ternoa/ternoa-js/blob/main/src/events.ts): the events list returned when `submitTxBlocking` function is triggered
