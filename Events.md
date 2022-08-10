@@ -21,13 +21,13 @@ In order to make the returned events datas usefull, we provide both the native f
 - some events from the utility pallet do not return any data.
 
 ## The events below are the Events handled in the Ternoa SDK sorted by categories : 
-* [Balances](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/_new#balances)
-* [Treasury](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/_new#treasury)
-* [NFT](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/_new#nft)
-* [Collection](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/_new#collection)
-* [Marketplace](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/_new#marketplace)
-* [Utility](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/_new#utility)
-* [System](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/_new#system)
+* [Balances](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/#balances)
+* [Treasury](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/#treasury)
+* [NFT](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/#nft)
+* [Collection](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/#collection)
+* [Marketplace](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/#marketplace)
+* [Utility](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/#utility)
+* [System](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/#system)
 
 ## Balances
 - ### BalancesWithdrawEvent 
