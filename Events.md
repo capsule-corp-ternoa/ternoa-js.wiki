@@ -1,6 +1,6 @@
 ## Overview : What are chain events ?
 
-**Events are objects containing decoded values (datas)** provided by the chain in the result of any transaction triggered using the `submitTxBlocking` function.  At least one of these two `ExtrinsicSuccessEvent` or  `ExtrinsicFailedEvent` events are provided for any transaction depending on its success or fail. While `submitTxBlocking` provides the complete list of ***BlockchainEvents*** available, the SDK allow you to filter this list to get the one you need. *An exemple to filter only the events list of a balance transfert transaction :*
+**Events are objects containing decoded values (datas)** provided by the chain in the result of any transaction triggered using the `submitTxBlocking` function.  At least one of these two `ExtrinsicSuccessEvent` or  `ExtrinsicFailedEvent` events are provided for any transaction depending on its success or fail. While `submitTxBlocking` provides the SDK handlers main events list of ***BlockchainEvents*** available, the SDK allow you to filter this list to get the one you need. *An exemple to filter only the events list of a balance transfert transaction :*
 
 ```javascript
 
