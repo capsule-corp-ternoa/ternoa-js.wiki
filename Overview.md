@@ -21,3 +21,8 @@ Ternoa SDK handle all the features proposed by the Ternoa chain. It allows you t
 * [nft](https://github.com/capsule-corp-ternoa/ternoa-js/tree/main/src/nft): the NFT pallet with its extrinsics, query and storage.
 * [marketplace](https://github.com/capsule-corp-ternoa/ternoa-js/tree/main/src/nft): the Marketplace pallet with its extrinsics, query and storage.
 * [events](https://github.com/capsule-corp-ternoa/ternoa-js/blob/main/src/events.ts): the events list returned when `submitTxBlocking` function is triggered
+
+
+# WIP : 
+- We also have to explain our code structure (constants/extrinsics/storage/utils files organization).
+- Finally it covers the response format expected in order to have a friendly UX.
