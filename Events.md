@@ -69,7 +69,7 @@ In order to make the returned events datas usefull, we provide both the native f
   		- value: *string as u128*
   		- valueRounded: *number*
 
-[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/_new#events)
+[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events)
 
 ## NFT
  - ### NFTCreatedEvent 
@@ -115,7 +115,7 @@ In order to make the returned events datas usefull, we provide both the native f
   		-   nftId: *number*
   		-   collectionId: *number*
  
-[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/_new#events)
+[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events)
 
 ## Collection
  - ### CollectionCreatedEvent 
@@ -142,7 +142,7 @@ In order to make the returned events datas usefull, we provide both the native f
 	- **Datas returned:** 
   		- collectionId: *number*
 
-[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/_new#events)
+[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events)
 
 ## Marketplace
  - ### MarketplaceCreatedEvent 
@@ -212,7 +212,7 @@ In order to make the returned events datas usefull, we provide both the native f
   		- royaltyCut: *string*
   		- royaltyCutRounded: *number*
 
-[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/_new#events)
+[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events)
 
 ## Utility
 - ### ItemCompletedEvent
@@ -236,7 +236,7 @@ In order to make the returned events datas usefull, we provide both the native f
 	- **Datas returned:** 
   		- This is an empty event : it does not return any specific event.
 
-[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/_new#events)
+[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events)
 
 ## System
 - ### ExtrinsicFailedEvent 
@@ -267,4 +267,4 @@ In order to make the returned events datas usefull, we provide both the native f
   		- account: *string as AccountId32*
 
 
-[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/_new#events)
+[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events)
