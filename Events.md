@@ -60,6 +60,8 @@ In order to make the returned events datas usefull, we provide both the native f
   		- freeBalance: *string as u128*
   		- freeBalanceRounded: *number*
 
+[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events)
+
 ## Treasury
 - ### TreasuryDepositEvent
 	- **Summary:** Some funds have been deposited.
