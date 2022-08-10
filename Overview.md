@@ -8,3 +8,5 @@ _Ternoa-js has been thought with one intention_ : it aims to be **one of the eas
 ## Forward together
 Ternoa-js is an open-source project. Feel free to interact and move forward with us. 
 If you have questions about anything related to Ternoa-js, we will be please to help you. Open a discussion on our [GitHub Discussions](https://github.com/capsule-corp-ternoa/ternoa-js/discussions). And if you find an issue, lets us know about it here in our [GitHub Issues](https://github.com/capsule-corp-ternoa/ternoa-js/issues) section. 
+
+# API ARCHITECTURE
