@@ -11,9 +11,9 @@ If you have questions about anything related to Ternoa-js, we will be please to 
 
 # API ARCHITECTURE
 
-Ternoa SDK handle all the features proposed by the Ternoa chain. It allows you to run every transaction from the chain pallets, make queryor ask for some constants storage. We also provides a bunch of helpers and utils function to helps you enjoying the full experience. 
+Ternoa SDK handle all the features proposed by the Ternoa chain. It allows you to run every transaction from the chain pallets, make query or ask for some constants storage. We also provides a bunch of helpers and utils functions to help you enjoying the full experience. 
 
-##The main handlers are the ones below : 
+## The main handlers are the ones below : 
 
 * [blockchain](https://github.com/capsule-corp-ternoa/ternoa-js/tree/main/src/blockchain) : the CORE blockchain function. The API brain to randomely :init the API, execute transactions, query datas, batch transactions (...)
 * [account ](https://github.com/capsule-corp-ternoa/ternoa-js/blob/main/src/account/): the functions that allows you to generate a new seed and a keyring
