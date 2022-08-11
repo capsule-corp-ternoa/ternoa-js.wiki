@@ -36,6 +36,6 @@ For those who are familiar with Polkadot, you will quickly recognize the design 
 As it makes senses for us to provide the easiest tools to build on the Ternoa chain, **we also tried to simplify when ever we could the response format of our functions**. Depending if you want to get things done for you or if you go with the full customizable way and handle your self your callback, we invite you to choose the right function : _Events and features datas will be provided directly on some function while only transaction hash hex will be returned on others._ We will cover this topic later in the doc.
 
 
-## WANT'S MORE? 
+## WANT MORE? 
 
 Rather you are looking for some full exemple or short code snippet, move to the [Cookbook](#) or [Exemple](#) section to get a look at our most common usecases. 
