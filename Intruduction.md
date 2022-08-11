@@ -11,7 +11,7 @@ If you have questions about anything related to Ternoa-js, we will be please to 
 
 ## API ARCHITECTURE
 
-Ternoa SDK handle the main features proposed by the Ternoa chain. It allows you to run every transaction from the chain pallets, make query or ask for some constants storage. We also provides a bunch of helpers and utils functions to help you enjoying the full experience. 
+Ternoa SDK handle the main features proposed by the Ternoa chain. It allows you to run every transactions from the chain pallets, make query or ask for some constants storage. We also provides a bunch of helpers and utils functions to help you enjoying the full experience. 
 
 ### The main handlers are the ones below : 
 
