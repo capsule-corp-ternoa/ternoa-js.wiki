@@ -15,6 +15,7 @@ Ternoa SDK handle the main features proposed by the Ternoa chain. It allows you 
 
 ## The main handlers are the ones below : 
 
+
 * [blockchain](https://github.com/capsule-corp-ternoa/ternoa-js/tree/main/src/blockchain): the CORE blockchain function. The API brain to randomely: init the API, execute transactions, query datas, batch transactions (...)
 * [account](https://github.com/capsule-corp-ternoa/ternoa-js/blob/main/src/account/): the functions that allows you to generate a new seed and a keyring
 * [balance](https://github.com/capsule-corp-ternoa/ternoa-js/tree/main/src/balance): the Balance pallet with its extrinsics, query and storage.
@@ -23,6 +24,9 @@ Ternoa SDK handle the main features proposed by the Ternoa chain. It allows you 
 * [events](https://github.com/capsule-corp-ternoa/ternoa-js/blob/main/src/events.ts): the events list returned when `submitTxBlocking` function is triggered
 
 
+
 # WIP : 
+
+
 - We also have to explain our code structure (constants/extrinsics/storage/utils files organization).
 - Finally it covers the response format expected in order to have a friendly UX.
