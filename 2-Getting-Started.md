@@ -14,6 +14,6 @@ You can check directly on [NPM](https://www.npmjs.com/package/ternoa-js) the ver
 
 exemple to specify a version : `npm i ternoa-js@1.2.0-rc0` 
 
-## Let's get started ? 
+## Let's get started !
 
 Now the SDK installed, you are ready to go. The next section will cover the basic sdk workflow to init the api and start the transaction process. [↗️](#)
