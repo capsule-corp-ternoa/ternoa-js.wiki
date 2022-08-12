@@ -21,13 +21,13 @@ In order to make the returned events datas usefull, we provide both the native f
 - some events from the utility pallet do not return any data.
 
 ## The events below are the Events handled in the Ternoa SDK sorted by categories : 
-* [Balances](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events#balances)
-* [Treasury](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events#treasury)
-* [NFT](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events#nft)
-* [Collection](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events#collection)
-* [Marketplace](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events#marketplace)
-* [Utility](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events#utility)
-* [System](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events#system)
+* [Balances](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events#balances)
+* [Treasury](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events#treasury)
+* [NFT](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events#nft)
+* [Collection](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events#collection)
+* [Marketplace](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events#marketplace)
+* [Utility](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events#utility)
+* [System](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events#system)
 
 ## Balances
 - ### BalancesWithdrawEvent 
@@ -60,7 +60,7 @@ In order to make the returned events datas usefull, we provide both the native f
   		- freeBalance: *string as u128*
   		- freeBalanceRounded: *number*
 
-[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events)
+[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events)
 
 ## Treasury
 - ### TreasuryDepositEvent
@@ -71,7 +71,7 @@ In order to make the returned events datas usefull, we provide both the native f
   		- value: *string as u128*
   		- valueRounded: *number*
 
-[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events)
+[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events)
 
 ## NFT
  - ### NFTCreatedEvent 
@@ -117,7 +117,7 @@ In order to make the returned events datas usefull, we provide both the native f
   		-   nftId: *number*
   		-   collectionId: *number*
  
-[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events)
+[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events)
 
 ## Collection
  - ### CollectionCreatedEvent 
@@ -144,7 +144,7 @@ In order to make the returned events datas usefull, we provide both the native f
 	- **Datas returned:** 
   		- collectionId: *number*
 
-[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events)
+[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events)
 
 ## Marketplace
  - ### MarketplaceCreatedEvent 
@@ -214,7 +214,7 @@ In order to make the returned events datas usefull, we provide both the native f
   		- royaltyCut: *string*
   		- royaltyCutRounded: *number*
 
-[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events)
+[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events)
 
 ## Utility
 - ### ItemCompletedEvent
@@ -269,4 +269,4 @@ In order to make the returned events datas usefull, we provide both the native f
   		- account: *string as AccountId32*
 
 
-[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events)
+[Back to top](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events)
