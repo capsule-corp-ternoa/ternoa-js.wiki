@@ -32,3 +32,10 @@ Submiting a transaction is generally the last step of the transaction execussion
 Utility functions are releated to what we could call some main brain function of the chain. They can be part of the execution process of a transaction. TBC...
 
 * explain batch & batchAll
+
+
+This section provide common topics examples:
+
+- [ ] IPFS upload
+- [ ] Utility Batch/BatchAll
+- [ ] walletConnect / polkadot extension sign
