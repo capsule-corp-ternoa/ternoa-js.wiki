@@ -1,4 +1,4 @@
-# Installation ⌨️
+# INSTALLATION ⌨️
 
 We recommand to install ternoa-js in your project with Node.js using npm: 
 
