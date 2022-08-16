@@ -51,7 +51,7 @@ For most of the main chain feature (we consider here our extrinsics) the SDK pro
 **_Going back to the NFT creation exemple:_**
 This single line `createNft()` function, requires a few parameters : some offchainData metadatas*, a royalty, a collectionId if you want this NFT to belong to a collection, a boolean to define its isSoulbound status, the keyring that will be used to sign and submit the transaction, and a waitUntil callback parameter, to define at which point we want to get the results of the transaction execution.
 
-_*In most cases this will be an IPFS hash that points to a JSON file which contains fields as "name", "description" or "image". In other cases this can be a link to a either a static or a dynamic file, plain text or a small JSON string._
+_*In most cases this will be an IPFS hash that points to a JSON file which contains fields as "name", "description" or "image". In other cases this can be a link to a either a static or a dynamic file, plain text or a small JSON string._ In the exemple below, we just pass a tr
 
 ```Javascript
 // Imports
@@ -77,12 +77,60 @@ const createMyFirstNFT = async () => {
   }
 }
 ```
+
 ### The versatile but more complex way: 
-- [ ] custom full flow: createTx, signTx, submitTx (without callback)
-#### Create Tx?
+
+Now we have seen the most friendly way to create an NFT in a signle line, with the automation of the workflow (**Create => Sign => Send**), we can dig a bit more. For some reasons, **_you will need to go manually into the whole process_**. This way is more complex but offer more versatilty : ex if you split the process and execute it by your self, y_ou will be able for exemple to make a batch of transactions_ (this concept is covered in the [exemple](#) section) instead of doing it one by one. It's very usefull if you want to create a large amount of NFT and avoid to sign and send them one by one. 
+
+Let's go into the detail of each steps to create an NFT manually. 
+
+#### Create an NFT transaction : 
+
+First of all, instead of using the `createNft()` function, you will use the `createNftTx()`. Instead of creating, signing and submiting, the transaction and get the returned events, it will just create an unsigned and unsubmitted Create-NFT **Transaction Hash** ready to be used and valid for 5 minutes.
+
+```Javascript
+// Imports
+import { initializeApi } from "ternoa-js"
+import { createNftTx } from "ternoa-js/nft"
+
+const create createNFTManually = async () => {
+  try {
+    ...
+
+    // STEP 1 : Here we create the transaction and get the transaction hash
+    const nftTxHash = await createNftTx("My first NFT", 10, undefined, false)
+
+    // Do something with the transaction hash
+    console.log(nftTxHash);
+    ...
+  } catch (e) {
+    console.log(e)
+  }
+}
+```
 
 
-#### Sign Tx ?  
+#### Sign a transaction hash:
+
+Now we have the txHash, we can move to the signing step. But before detailing it, it's good to know that _"signing"_ can be directely embed in the submit function. It means that depending on the submit function you are using (see the last step [below](#)), _signing your tx hash before submit might not be necessary_. In case you sign manually the tx hash, you will receive a hex value of the signed transaction ready to be send. The `signTxHex()` function expect **a keyring** that will sign the transaction and the **transaction hash to be signed**. 
+
+```Javascript
+
+const create createNFTManually = async () => {
+  try {
+    ...
+
+    // STEP 2 : Here we sign the transaction hash. nftTxHash is the name of the tx hash from the function we created before.
+    const signedTxHash = await signTxHex(keyring, nftTxHash)
+
+    // Do something with the hex value. 
+    console.log(nftTxHash);
+    ...
+  } catch (e) {
+    console.log(e)
+  }
+}
+```
 
 - [ ] Add "Submit Transactions" 3 Example
 #### How to submit a transactions? 
