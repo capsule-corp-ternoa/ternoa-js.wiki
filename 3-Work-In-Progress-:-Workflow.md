@@ -6,8 +6,7 @@ In just a few steps you will be able to init the Ternoa SDK API and start using 
 ## Init the API
 
 It's not strictly necessary but it's good practice to initialize the API as soon as possible.
-If this call is omitted then the first SDK call will return an exception. The default chain endpoint is: `DEFAULT_CHAIN_ENDPOINT = "wss://alphanet.ternoa.com"`. It can be modified by passing a new endpoint as a parameter to the _initializeApi()_ function.
-You can also specify the endpoint by passing the endpoint address as the first argument.
+If this call is omitted then the first SDK call will return an exception. The default chain endpoint is: `DEFAULT_CHAIN_ENDPOINT = "wss://alphanet.ternoa.com"`. It can be modified by passing a new endpoint as the first argument to the _initializeApi()_ function.
  
 ```Javascript
 // Import
@@ -44,9 +43,9 @@ Simply pass the required endpoint to the _initializeApi()_ function.
 
 Now we know how to init our SDK API, let's get directly into a feature exemple. The Ternoa-js provides _the most friendly way to build_ on the chain and execute a transaction. Let's go into detail and see an exemple of **how to create an NFT**.  
 
-### The automatized and friendly way: 
+### The most automated and easiest way: 
 
-For most of the main chain feature (we consider here our extrinsics) the SDK provides two functions. One of this is an all-in-one function that allows to go to the entire transaction workflow process:  It **Creates** a tx, **Signs** the tx and **Submits** the tx for you in a single line function. 
+For most of the main chain features (we consider here our extrinsics) the SDK provides two functions. One of this is an all-in-one function that allows to go to the entire transaction workflow process:  It **Creates** a tx, **Signs** the tx and **Submits** the tx for you in a single line function. 
 
 **_Going back to the NFT creation exemple:_**
 This single line `createNft()` function, requires a few parameters : some offchainData metadatas*, a royalty, a collectionId if you want this NFT to belong to a collection, a boolean to define its isSoulbound status, the keyring that will be used to sign and submit the transaction, and a waitUntil callback parameter, to define at which point we want to get the results of the transaction execution.
@@ -80,13 +79,13 @@ const createMyFirstNFT = async () => {
 
 ### The versatile but more complex way: 
 
-Now we have seen the most friendly way to create an NFT in a signle line, with the automation of the workflow (**Create => Sign => Send**), we can dig a bit more. For some reasons, **_you will need to go manually into the whole process_**. This way is more complex but offer more versatilty : ex if you split the process and execute it by your self, y_ou will be able for exemple to make a batch of transactions_ (this concept is covered in the [exemple](#) section) instead of doing it one by one. It's very usefull if you want to create a large amount of NFT and avoid to sign and send them one by one. 
+Now we have seen the most friendly way to create an NFT in a signle line, with the automation of the workflow (**Create => Sign => Send**), we can dig a bit more. For some reasons, **_you will need to go manually into the whole process_**. This way is more complex but offers more versatilty : ex if you split the process and execute it by your self, _you will be able for exemple to make a batch of transactions_ (this concept is covered in the [exemple](#) section) instead of doing it one by one. It's very usefull if you want to create a large amount of NFT and avoid to sign and send them one by one. 
 
 Let's go into the detail of each steps to create an NFT manually. 
 
 #### STEP 1 - Create an NFT transaction : 
 
-First of all, instead of using the `createNft()` function, you will use the `createNftTx()`. Instead of creating, signing and submiting, the transaction and get the returned events, it will just create an unsigned and unsubmitted Create-NFT **Transaction Hash** ready to be used and valid for 5 minutes.
+First of all, instead of using the `createNft()` function, you will use the `createNftTx()`. And instead of creating, signing and submiting, the transaction and get the returned events, it will just create an unsigned and unsubmitted Create-NFT **Transaction Hash** ready to be used and valid for 5 minutes.
 
 ```Javascript
 // Imports
