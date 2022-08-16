@@ -84,7 +84,7 @@ Now we have seen the most friendly way to create an NFT in a signle line, with t
 
 Let's go into the detail of each steps to create an NFT manually. 
 
-#### Create an NFT transaction : 
+#### STEP 1 - Create an NFT transaction : 
 
 First of all, instead of using the `createNft()` function, you will use the `createNftTx()`. Instead of creating, signing and submiting, the transaction and get the returned events, it will just create an unsigned and unsubmitted Create-NFT **Transaction Hash** ready to be used and valid for 5 minutes.
 
@@ -110,7 +110,7 @@ const create createNFTManually = async () => {
 ```
 
 
-#### Sign a transaction hash:
+#### STEP 2 - Sign a transaction hash:
 
 Now we have the txHash, we can move to the signing step. But before detailing it, it's good to know that _"signing"_ can be directely embed in the submit function. It means that depending on the submit function you are using (see the last step [below](#)), _signing your tx hash before submit might not be necessary_. In case you sign manually the tx hash, you will receive a hex value of the signed transaction ready to be send. The `signTxHex()` function expect **a keyring** that will sign the transaction and the **transaction hash to be signed**. 
 
@@ -121,10 +121,10 @@ const create createNFTManually = async () => {
     ...
 
     // STEP 2 : Here we sign the transaction hash. nftTxHash is the name of the tx hash from the function we created before.
-    const signedTxHash = await signTxHex(keyring, nftTxHash)
+    const signTxHash = await signTxHex(keyring, nftTxHash)
 
     // Do something with the hex value. 
-    console.log(nftTxHash);
+    console.log(signTxHash);
     ...
   } catch (e) {
     console.log(e)
@@ -132,20 +132,74 @@ const create createNFTManually = async () => {
 }
 ```
 
-- [ ] Add "Submit Transactions" 3 Example
-#### How to submit a transactions? 
-Submiting a transaction is generally the last step of the transaction execussion process. Ternoa-js provide up to 4 ways to submit a transaction. From the raw and native way to the fully handled and most easy to use. Depending of the result format you are expecting and the specific case you want to handle (simple submit, batching some transaction (...)) you will need to go with one of the following function.
+#### STEP 3 - Submit a transaction:
+Submiting a transaction is generally the last step of the transaction execussion process. Ternoa-js provide up to 3 ways to submit a transaction. From the raw and native way to the fully handled and most easy to use. Depending of the result format you are expecting and the specific case you want to handle (simple submit, batching some transaction (...)) you will need to go with **one of the following function** : 
 
-* `submitTxHex` - The most versatile and customizable way to submit your txHash. You can manage your self the callback function. Let's assume you are trying to transfer 
+* `submitTxHex()` - The most versatile and customizable way to submit your txHash. You can manage your self the callback function. It obvioulsy requires the hex value to be submited but also an optionnal callback. This function require the transaction hash to be signed before being sent. 
 
-```javascript
+```Javascript
 
-  const txHex = await createTxHex(txPallets.balances, txActions.transfer, [destAccount.address, "1000000000000000"])
-  const signedTxHex = await signTxHex(testAccount, txHex)
-  const submittedTxHex = await submitTxHex(signedTxHex)
+const create createNFTManually = async () => {
+  try {
+    ...
+
+    // STEP 3.1 : Here we submit the transaction hex value. 
+    // Here no callback function is used but the second parameter can be a callback function that help you to handle the result.
+    // Once again, we use here the tx hex signedTxHash, from the previous step.
+    const submitTxHash = await submitTxHex(signTxHash)
+
+    // Do something with the final tx hash. 
+    console.log(submitTxHash);
+    ...
+  } catch (e) {
+    console.log(e)
+  }
+}
 ```
 
-* `submitTxBlocking` - The most most convenient way to get [Events](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events) and datas : This function will sign the transaction for us if we pass a keyring (one less thing to worry about) and it's blocking the execution flow until the transaction is either in a block or in a finalized block. Since submitting needs to work will all kinds of transactions, the result is an object that contains all the events that have happen (instead of only specific ones). 
+* `submitTxBlocking()` - The most most convenient way to get [Events](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/Events) and datas : This function will sign the transaction for you if you pass a keyring (one less thing to worry about) and it's blocking the execution flow until the transaction is either in a block or in a finalized block. Since submitting needs to work will all kinds of transactions, the result is an object that contains all the events that have happen (instead of only specific ones).
 
-* `submitTxNonBlocking`: The most friendly way with a customizable way to submit your txHash. 
+Note: Here you do not need to necessarily pass a signed txHash. If you pass the Keyring as a parameter and an unsigned tx hash as the signing process will be done here for you. 
 
+```Javascript
+
+const create createNFTManually = async () => {
+  try {
+    ...
+
+    // STEP 3.2 : Here we submit the transaction hex value signed before. 
+    // We could have used the unsigned tx Hash and pass a keyring as a third parameter instead.
+    // Once again, we use here the tx hex signTxHash, from the previous step.
+    const submitTxHash = await submitTxBlocking(signTxHash, WaitUntil.BlockInclusion)
+
+    // Do something with the events recieved. 
+    console.log(submitTxHash.findEvents(NFTCreatedEvent));
+    ...
+  } catch (e) {
+    console.log(e)
+  }
+}
+```
+
+* `submitTxNonBlocking()`: This one works as the `submitTxBlocking` but in a non blocking way. It returns a pair of objects that are used to track the progress of the transaction execution. The first returned object is a conditional variable which can yield the information if the operation is finished. The second returned objects is an array of events which gets populated automatically once the operation is finished.
+
+```Javascript
+
+const create createNFTManually = async () => {
+  try {
+    ...
+
+    // STEP 3.3 : It get the same parameters as the submitTxBlocking
+    // Here we submit the transaction hex value signed before. 
+    // We could have used the unsigned tx Hash and pass a keyring as a third parameter instead.
+    // Once again, we use here the tx hex signTxHash, from the previous step 2.
+    const submitTxHash = await submitTxNonBlocking(signTxHash, WaitUntil.BlockInclusion)
+
+    // Do something with the events recieved. 
+    console.log(submitTxHash);
+    ...
+  } catch (e) {
+    console.log(e)
+  }
+}
+```
