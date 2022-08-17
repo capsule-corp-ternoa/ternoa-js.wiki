@@ -2,7 +2,7 @@
 
 This section covers some basic usecases. Thoses _**code snippets**_ allow you to discover the differents way to use/interact with a feature, some options or best practices and provides crusty informations. _If you are looking for full exemple instead of short code snippets,_ you rather look at our [Ternoa-js dApp](https://e2e.ternoa.network/) and [gitHub](https://github.com/capsule-corp-ternoa/ternoa-js-test-dapp) repo. Depending of the community requests and feebacks, we will implement more of thoses cookbook exemples and make them available for everyone below. 
 
-## Utility Batch/BatchAll : 
+## Utility Batch/BatchAll
 
 `batchTxHex` or `batchAllTxHex` functions can be implemented into the execution process of a transaction. Both transactions do the same and expect the same parameters. The difference is that with the "batch" one, our transactions will be executed until one fails and at that point it will not continue to the next batched transaction. With "batchAll" it will first try to do them all and if any one fails it will revered the successful ones and the state of the chain will not change. _The general rule of thumb is to always use the **batchAll transaction**._ 
 
@@ -35,5 +35,36 @@ export const nftsBatchMintingHex = async (nftMetadata, quantity) => {
 
 ```
 
-- [ ] IPFS upload
+## IPFS UPLOAD
+
+IPFS is one fo the solution we recommand to upload the NFT metadatas and to provide them as the offchainDatas of your feature. The full IPFS Upload will be soon added to the ternoa-js SDK. For now, we invite you to look at this [github discussions](https://github.com/capsule-corp-ternoa/ternoa-js/discussions/62) or to this little [dApp](https://github.com/capsule-corp-ternoa/ternoa-workshop/blob/main/helpers/ipfs.ts) exemple we used for a workshop before.
+
+A little reminder to the expected formats : 
+
+
+#### Ternoa basic NFT Off-Chain Metadata - object:
+	- title: Title of the NFT - string
+	- description: Description of the NFT - string
+	- image: IPFS hash of the NFT's asset - string
+	- properties: An object containing NFT's properties and at least a Media object - object
+		- media: An object containing NFT's asset properties - object (see below)
+
+
+	media - object:
+	- hash : IPFS hash of the NFT asset - string
+	- type: Type of media (file format) - string
+	- size: size of the encrypted media - string
+
+#### Ternoa Collection Off-Chain Metadata - object:
+	- banner_image: IPFS hash of the collection's banner image - string
+	- name: Name of the collection - string
+	- description: Description of the collection - string
+	- profile_image: IPFS hash of the avatar/profile image assigned to the collection - string
+
+#### Ternoa Marketplace Off-Chain Metadata - object:
+	- name: Name of the marketplace - string
+	- logo_uri: Logo URI of the marketplace - string
+
+
+
 - [ ] walletConnect / polkadot extension sign
