@@ -20,7 +20,7 @@ In order to make the returned events datas usefull, we provide both the native f
 - a rounded data (ex: amoutRounded) is the "human" version of a data, (usually a BN) that can be directly used. 
 - some events from the utility pallet do not return any data.
 
-## The events below are the Events handled in the Ternoa SDK sorted by categories : 
+## The events below are the Events handled in the Ternoa SDK sorted by categories 
 * [Balances](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events#balances)
 * [Treasury](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events#treasury)
 * [NFT](https://github.com/capsule-corp-ternoa/ternoa-js/wiki/4-Events#nft)
