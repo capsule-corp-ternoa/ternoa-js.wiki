@@ -37,7 +37,19 @@ Simply pass the required endpoint to the _initializeApi()_ function.
 }
 ```
 
-**Note:** Ternoa SDK provides a `getRawApi()` function to interact with the API init process. If the API is not connected, it will connect it directly for you on the default alphanet endpoint.
+**Note:** Ternoa SDK provides **a very useful** `getRawApi()` function to interact with the API. If the API is connected, it will be directly returned
+
+```Javascript
+  ...
+   //we asume that API has been inited before
+   const api = await getRawApi()
+
+   // Do something
+   // exemple : get last block
+   const signedBlock = await api.rpc.chain.getBlock();
+  ...
+}
+```
 
 ## Let's Create!
 
