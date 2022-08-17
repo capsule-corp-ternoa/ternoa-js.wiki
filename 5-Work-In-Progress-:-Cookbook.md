@@ -10,7 +10,7 @@ This section covers some basic usecases. Thoses _**code snippets**_ allow you to
 
 As an exemple, this can be usefull **if you want to create a large amount of NFT** : Instead of creating all the NFTs one by one, it's recommended, in cases where more than one operation needs to be done, to group them all and to executed them as one transaction. This allows you to save on transaction fees and most importantly to save on time.
 
-### Let's assume we are trying to batch a mint of NFT:
+### Let's assume we are trying to batch a mint of NFT
 
 In this exemple we are going to run the `batchAllTxHex` but because we want the process to stop and revert in case of error and an hex format as result, but `batchTxHex`, `batchTx` or `batchAllTx` could be used with the exact same code below.
 
@@ -42,7 +42,7 @@ IPFS is one fo the solution we recommand to upload the NFT metadatas and to prov
 A little reminder to the expected formats : 
 
 
-#### Ternoa basic NFT Off-Chain Metadata - object:
+#### Ternoa basic NFT Off-Chain Metadata - object
 	- title: Title of the NFT - string
 	- description: Description of the NFT - string
 	- image: IPFS hash of the NFT's asset - string
@@ -55,16 +55,16 @@ A little reminder to the expected formats :
 	- type: Type of media (file format) - string
 	- size: size of the encrypted media - string
 
-#### Ternoa Collection Off-Chain Metadata - object:
+#### Ternoa Collection Off-Chain Metadata - object
 	- banner_image: IPFS hash of the collection's banner image - string
 	- name: Name of the collection - string
 	- description: Description of the collection - string
 	- profile_image: IPFS hash of the avatar/profile image assigned to the collection - string
 
-#### Ternoa Marketplace Off-Chain Metadata - object:
+#### Ternoa Marketplace Off-Chain Metadata - object
 	- name: Name of the marketplace - string
 	- logo_uri: Logo URI of the marketplace - string
 
 
-
+## COMMING SOON
 - [ ] walletConnect / polkadot extension sign
