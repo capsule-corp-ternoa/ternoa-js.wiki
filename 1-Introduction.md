@@ -13,7 +13,7 @@ If you have questions about anything related to Ternoa-js, we will be please to 
 
 Ternoa SDK handle the main features proposed by the Ternoa chain. It allows you to run every transactions from the chain pallets, make query or ask for some constants storage. We also provides a bunch of helpers and utils functions to help you enjoying the full experience. 
 
-### The main handlers are the ones below : 
+### The main handlers are the ones below
 
 
 * [blockchain](https://github.com/capsule-corp-ternoa/ternoa-js/tree/main/src/blockchain): the CORE blockchain function. The API brain to randomely: init the API, execute transactions, query datas, batch transactions (...)
@@ -23,7 +23,7 @@ Ternoa SDK handle the main features proposed by the Ternoa chain. It allows you 
 * [marketplace](https://github.com/capsule-corp-ternoa/ternoa-js/tree/main/src/nft): the Marketplace pallet with its extrinsics, query and storage.
 * [events](https://github.com/capsule-corp-ternoa/ternoa-js/blob/main/src/events.ts): the events list returned when `submitTxBlocking` function is triggered
 
-### Handlers architecture : 
+### Handlers architecture
 
 For those who are familiar with Polkadot, you will quickly recognize the design structure of the features. I you do not know yet, no worries, the basic principles are easy to understand. Depending on the pallet or handler category, you will retrive:
 * ***Constants*** to request the chain runtime constants.
@@ -31,7 +31,7 @@ For those who are familiar with Polkadot, you will quickly recognize the design 
 * ***Extrinsics*** to execute the transactions.
 * _Utils_ when available provides some additional usefull functions you can directly import in your project.
 
-### Response format : 
+### Response format
 
 As it makes senses for us to provide the easiest tools to build on the Ternoa chain, **we also tried to simplify when ever we could the response format of our functions**. Depending if you want to get things done for you or if you go with the full customizable way and handle your self your callback, we invite you to choose the right function : _Events and features datas will be provided directly on some function while only transaction hash hex will be returned on others._ We will cover this topic later in the doc.
 
