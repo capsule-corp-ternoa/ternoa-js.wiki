@@ -66,5 +66,5 @@ A little reminder to the expected formats :
 	- logo_uri: Logo URI of the marketplace - string
 
 
-## COMMING SOON
+## Coming Soon
 - [ ] walletConnect / polkadot extension sign
