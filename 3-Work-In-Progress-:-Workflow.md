@@ -55,7 +55,7 @@ Simply pass the required endpoint to the _initializeApi()_ function.
 
 Now we know how to init our SDK API, let's get directly into a feature exemple. The Ternoa-js provides _the most friendly way to build_ on the chain and execute a transaction. Let's go into detail and see an exemple of **how to create an NFT**.  
 
-### The most automated and easiest way: 
+### The most automated and easiest way
 
 For most of the main chain features (we consider here our extrinsics) the SDK provides two functions. One of this is an all-in-one function that allows to go to the entire transaction workflow process:  It **Creates** a tx, **Signs** the tx and **Submits** the tx for you in a single line function. 
 
@@ -89,13 +89,13 @@ const createMyFirstNFT = async () => {
 }
 ```
 
-### The versatile but more complex way: 
+### The versatile but more complex way
 
 Now we have seen the most friendly way to create an NFT in a signle line, with the automation of the workflow (**Create => Sign => Send**), we can dig a bit more. For some reasons, **_you will need to go manually into the whole process_**. This way is more complex but offers more versatilty : ex if you split the process and execute it by your self, _you will be able for exemple to make a batch of transactions_ (this concept is covered in the [exemple](#) section) instead of doing it one by one. It's very usefull if you want to create a large amount of NFT and avoid to sign and send them one by one. 
 
 Let's go into the detail of each steps to create an NFT manually. 
 
-#### STEP 1 - Create an NFT transaction : 
+#### STEP 1 - Create an NFT transaction 
 
 First of all, instead of using the `createNft()` function, you will use the `createNftTx()`. And instead of creating, signing and submiting, the transaction and get the returned events, it will just create an unsigned and unsubmitted Create-NFT **Transaction Hash** ready to be used and valid for 5 minutes.
 
@@ -121,7 +121,7 @@ const create createNFTManually = async () => {
 ```
 
 
-#### STEP 2 - Sign a transaction hash:
+#### STEP 2 - Sign a transaction hash
 
 Now we have the txHash, we can move to the signing step. But before detailing it, it's good to know that _"signing"_ can be directely embed in the submit function. It means that depending on the submit function you are using (see the last step [below](#)), _signing your tx hash before submit might not be necessary_. In case you sign manually the tx hash, you will receive a hex value of the signed transaction ready to be send. The `signTxHex()` function expect **a keyring** that will sign the transaction and the **transaction hash to be signed**. 
 
@@ -143,7 +143,8 @@ const create createNFTManually = async () => {
 }
 ```
 
-#### STEP 3 - Submit a transaction:
+#### STEP 3 - Submit a transaction
+
 Submiting a transaction is generally the last step of the transaction execussion process. Ternoa-js provide up to 3 ways to submit a transaction. From the raw and native way to the fully handled and most easy to use. Depending of the result format you are expecting and the specific case you want to handle (simple submit, batching some transaction (...)) you will need to go with **one of the following function** : 
 
 * `submitTxHex()` - The most versatile and customizable way to submit your txHash. You can manage your self the callback function. It obvioulsy requires the hex value to be submited but also an optionnal callback. This function require the transaction hash to be signed before being sent. 
