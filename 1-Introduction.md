@@ -38,5 +38,5 @@ As it makes senses for us to provide the easiest tools to build on the Ternoa ch
 
 ## WANT MORE? 
 
-Rather you are looking for some full exemple or short code snippet, move to the [Cookbook](#) or [Exemple](#) section to get a look at our most common usecases. 
+Rather you are looking for some full exemple or short code snippet, move to the [Cookbook](#) to get a look at our most common usecases or go to the [ternoa-js dApp](https://e2e.ternoa.network/) and [github](https://github.com/capsule-corp-ternoa/ternoa-js-test-dapp) repository to get a full exemple. 
 
