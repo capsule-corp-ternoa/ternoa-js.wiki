@@ -62,7 +62,7 @@ For most of the main chain features (we consider here our extrinsics) the SDK pr
 **_Going back to the NFT creation exemple:_**
 This single line `createNft()` function, requires a few parameters : some offchainData metadatas*, a royalty, a collectionId if you want this NFT to belong to a collection, a boolean to define its isSoulbound status, the keyring that will be used to sign and submit the transaction, and a waitUntil callback parameter, to define at which point we want to get the results of the transaction execution.
 
-_*In most cases this will be an IPFS hash that points to a JSON file which contains fields as "name", "description" or "image". In other cases this can be a link to a either a static or a dynamic file, plain text or a small JSON string._ In the exemple below, we just pass a tr
+_*In most cases this will be an IPFS hash that points to a JSON file which contains fields as "name", "description" or "image". In other cases this can be a link to a either a static or a dynamic file, plain text or a small JSON string._ In the exemple below, we just pass a string.
 
 ```Javascript
 // Imports
