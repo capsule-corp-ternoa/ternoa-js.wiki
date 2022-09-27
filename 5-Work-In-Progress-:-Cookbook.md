@@ -35,7 +35,7 @@ export const nftsBatchMintingHex = async (nftMetadata, quantity) => {
 
 ```
 
-In this exemple, we show a way to check if the `batch` is completed or interupted. Keep in mind that BatchTx Extrinsic is considered as successfull even when interrupted. It does not mean that all tx are validated: the chain provide the `ExtrinsicSuccess` event anyway. A good practice would be to monitor `BatchCompleted` and check with our findEvent function if a `BatchInterrupted` Event has been thrown within the Batch. If a BatchCompleted event is available, it means that the batch as not been interrupted. Otherwise, the batch has been interrupted at some point. Check the event list.
+In this exemple, we show a way to check if the `batch` is completed or interupted. Keep in mind that BatchTx Extrinsic is considered as successfull even when interrupted. It does not mean that all tx are validated: the chain provide the `ExtrinsicSuccess` event anyway. A good practice would be to monitor `BatchCompleted` and check with our findEvent function if a `BatchInterrupted` Event has been thrown within the Batch. If a BatchCompleted event is available, it means that the batch has not been interrupted. Otherwise, the batch has been interrupted at some point. Check the event list.
 
 ```Javascript
 
