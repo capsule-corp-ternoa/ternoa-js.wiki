@@ -35,6 +35,52 @@ export const nftsBatchMintingHex = async (nftMetadata, quantity) => {
 
 ```
 
+In this exemple, we show a way to check if the `batch` is completed or interupted. Keep in mind that BatchTx Extrinsic is considered as successfull even when interrupted. It does not mean that all tx are validated: the chain provide the `ExtrinsicSuccess` event anyway. A good practice would be to monitor `BatchCompleted` and check with our findEvent function if a `BatchInterrupted` Event has been thrown within the Batch. If a BatchCompleted event is available, it means that the batch as not been interrupted. Otherwise, the batch has been interrupted at some point. Check the event list.
+
+```Javascript
+
+export const batchTx = async () => {
+  try {
+    ...
+    // we asume the API is initialized and the Keyring has been recovered. 
+    // We create a first tx and get the hash : a collection without limit
+    const signableCollection = await createCollectionTx("BatchCollectionTestings", undefined)
+    // We create a second tx with a wrong parameter to interupt the batch : a collection id that does not exist in the chain for now
+    const signableNFT = await createNftTx("create NFT with wrong collection Id to interupte batch", 0, 1000, false)
+    // We batch both hash in an array []
+    const signableBatchTx = await batchTxHex([signableCollection, signableNFT])
+    // We sign and submit the tx to get the event list
+    const batchedEvents = await submitTxBlocking(signableBatchTx, WaitUntil.BlockInclusion, keyring)
+    // We check if the event list has a BatchCompletedEvent
+    const isBatchCompleted = batchedEvents.findEvents(BatchCompletedEvent)
+    // if the event list is equal to 0 (not BatchCompletedEvent), we provide the BatchInterruptedEvent with the error detail.
+    if (isBatchCompleted.length <= 0) {
+      return batchedEvents.findEvents(BatchInterruptedEvent)
+    }
+    // We return the full event list if it contains a BatchCompletedEvent
+    return batchedEvents
+  } catch (err) {
+    console.log(err)
+  }
+}
+// The expected output: 
+//[
+//  BatchInterruptedEvent {
+//    raw: Type(2) [Map] {
+//      ...
+//    },
+//    type: 'utility.BatchInterrupted',
+//    section: 'utility',
+//    method: 'BatchInterrupted',
+//    index: 1, // index of the interupted item.
+//    dispatchError: { ... },
+//    errorType: 'CollectionNotFound',
+//    details: 'No Collection was found with that NFT id.'
+//  }
+]
+
+```
+
 ## IPFS Upload
 
 IPFS is one fo the solution we recommand to upload the NFT metadatas and to provide them as the offchainDatas of your feature. The full IPFS Upload will be soon added to the ternoa-js SDK. For now, we invite you to look at this [github discussions](https://github.com/capsule-corp-ternoa/ternoa-js/discussions/62) or to this [dApp](https://github.com/capsule-corp-ternoa/ternoa-workshop/blob/main/helpers/ipfs.ts) exemple we used for a workshop before.
